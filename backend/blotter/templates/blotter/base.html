@@ -1,0 +1,227 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARANGAY PAYATAS — Blotter • Bantay • Bayan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-offwhite: #FAF9F6;
+            --primary-maroon: #6B1D2F;
+            --primary-maroon-dark: #521422;
+            --accent-gold: #C58B2A;
+            --accent-gold-dark: #A8731E;
+            --text-charcoal: #2C3333;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-offwhite);
+            color: var(--text-charcoal);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .brand-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Subtle Barangay Logo Watermark sa Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(520px, 85vw);
+            height: min(520px, 85vw);
+            background-image: url("{% static 'image/brgylogo.png' %}");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.08;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* 30% Primary: Deep Civic Maroon Navbar */
+        .navbar-barangay {
+            background-color: var(--primary-maroon) !important;
+            border-bottom: 3px solid var(--accent-gold);
+            width: 100%;
+        }
+
+        .brand-title {
+            font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            line-height: 1.1;
+            color: #FAF9F6;
+        }
+
+        .brand-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(0.6rem, 1.6vw, 0.72rem);
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(250, 249, 246, 0.85);
+            margin-top: 2px;
+        }
+
+        .text-primary {
+            color: var(--primary-maroon) !important;
+        }
+
+        .bg-primary {
+            background-color: var(--primary-maroon) !important;
+        }
+
+        .table-dark, .table-primary {
+            --bs-table-bg: var(--primary-maroon);
+            --bs-table-border-color: var(--primary-maroon-dark);
+            color: #FAF9F6;
+        }
+
+        /* 10% Accent: Warm Gold Action Buttons */
+        .btn-primary, .btn-accent {
+            background-color: var(--accent-gold) !important;
+            border-color: var(--accent-gold) !important;
+            color: #FFFFFF !important;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            transition: background-color 0.18s ease, transform 0.15s ease;
+        }
+
+        .btn-primary:hover, .btn-accent:hover {
+            background-color: var(--accent-gold-dark) !important;
+            border-color: var(--accent-gold-dark) !important;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-maroon) !important;
+            border-color: var(--primary-maroon) !important;
+            font-weight: 500;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-maroon) !important;
+            color: #FAF9F6 !important;
+        }
+
+        a {
+            color: var(--primary-maroon);
+            text-decoration-thickness: 1.5px;
+        }
+
+        a:hover {
+            color: var(--accent-gold-dark);
+        }
+
+        .form-label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-charcoal);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-maroon);
+            box-shadow: 0 0 0 0.22rem rgba(107, 29, 47, 0.18);
+        }
+
+        .card {
+            border-radius: 12px;
+            border: 1px solid rgba(107, 29, 47, 0.16);
+            box-shadow: 0 4px 16px rgba(44, 51, 51, 0.05);
+            background-color: rgba(250, 249, 246, 0.95) !important;
+            backdrop-filter: blur(3px);
+            color: var(--text-charcoal);
+        }
+
+        main.main-content {
+            flex: 1;
+        }
+
+        /* Civic Footer */
+        .footer-barangay {
+            background-color: var(--primary-maroon);
+            color: rgba(250, 249, 246, 0.92);
+            border-top: 3px solid var(--accent-gold);
+            font-size: 0.85rem;
+            width: 100%;
+        }
+
+        .footer-sub {
+            font-size: 0.78rem;
+            color: rgba(250, 249, 246, 0.75);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark navbar-barangay shadow-sm py-2 py-md-3 mb-4">
+        <div class="container d-flex justify-content-between align-items-center gap-2">
+            <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none mb-0 me-0" href="{% url 'dashboard' %}">
+                <img src="{% static 'image/brgylogo.png' %}" alt="Barangay Payatas Seal" width="38" height="38" class="rounded-circle bg-white p-1 shadow-sm flex-shrink-0">
+                <div class="d-flex flex-column">
+                    <span class="brand-title">BARANGAY PAYATAS</span>
+                    <span class="brand-subtitle">Blotter &bull; Bantay &bull; Bayan</span>
+                </div>
+            </a>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                {% if user.is_authenticated %}
+                    <span class="text-white small d-none d-lg-inline">Welcome, <strong>{{ user.get_full_name|default:user.username }}</strong></span>
+                    <form action="{% url 'logout' %}" method="post" class="d-inline m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-light btn-sm px-2 px-sm-3">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm px-2 px-sm-3">Login</a>
+                    <a href="{% url 'register' %}" class="btn btn-accent btn-sm px-2 px-sm-3">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content container pb-5">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer-barangay py-3 mt-auto">
+        <div class="container text-center d-flex flex-column align-items-center gap-1">
+            <div class="fw-semibold">
+                &copy; 2026 Barangay Payatas &mdash; Blotter &bull; Bantay &bull; Bayan. All rights reserved.
+            </div>
+            <div class="footer-sub">
+                Official Community Incident &amp; Lupon Records Portal &bull; Quezon City
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

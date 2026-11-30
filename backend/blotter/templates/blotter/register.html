@@ -1,0 +1,35 @@
+{% extends 'blotter/base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h4 class="text-center fw-bold text-primary mb-1">Resident Registration</h4>
+            <p class="text-center text-muted small mb-4">Create an account to file and track barangay reports</p>
+
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary w-100 fw-semibold">Create Account</button>
+            </form>
+
+            <hr class="my-4">
+            <p class="text-center small mb-0">
+                Already registered? <a href="{% url 'login' %}" class="fw-semibold">Login here</a>
+            </p>
+        </div>
+    </div>
+</div>
+<script>
+    document.querySelectorAll('input').forEach(el => {
+        if (!el.classList.contains('form-control')) el.classList.add('form-control');
+    });
+</script>
+{% endblock %}

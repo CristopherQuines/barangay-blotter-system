@@ -1,0 +1,58 @@
+{% extends 'blotter/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0">My Incident Reports</h3>
+        <p class="text-muted small mb-0">Track the real-time status and official remarks of your submitted cases</p>
+    </div>
+    <a href="{% url 'create_report' %}" class="btn btn-primary fw-semibold">+ File New Report</a>
+</div>
+
+{% if reports %}
+    <div class="row g-3">
+        {% for report in reports %}
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="badge bg-secondary">{{ report.category }}</span>
+                    {% if report.status == 'Pending' %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% elif report.status == 'Under Investigation' %}
+                        <span class="badge bg-info text-dark">Under Investigation</span>
+                    {% elif report.status == 'Resolved' %}
+                        <span class="badge bg-success">Resolved</span>
+                    {% else %}
+                        <span class="badge bg-danger">Dismissed</span>
+                    {% endif %}
+                </div>
+                <h5 class="fw-bold mb-1">#{{ report.id }} — {{ report.title }}</h5>
+                <p class="text-muted small mb-2">📍 <strong>Location:</strong> {{ report.location }} | 🕒 {{ report.created_at|date:"M d, Y h:i A" }}</p>
+                <p class="small mb-3">{{ report.description }}</p>
+                
+                <div class="mt-auto p-2 bg-light rounded" style="border-left: 4px solid #6B1D2F;">
+                    <div class="small fw-bold text-primary">Barangay Desk Remarks:</div>
+                    <div class="small text-dark">
+                        {% if report.admin_remarks and report.admin_remarks != "Waiting for barangay desk review." %}
+                            {{ report.admin_remarks }}
+                        {% elif report.status == 'Dismissed' %}
+                            Case closed and dismissed upon desk evaluation.
+                        {% elif report.status == 'Resolved' %}
+                            Case settled and resolved by the Barangay Desk.
+                        {% elif report.status == 'Under Investigation' %}
+                            Currently under active investigation by the Barangay Desk.
+                        {% else %}
+                            Waiting for barangay desk review.
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card p-5 text-center">
+        <h5 class="text-muted">You haven't filed any incident reports yet.</h5>
+        <p class="small text-muted">Click the button above whenever you need barangay assistance or mediation.</p>
+    </div>
+{% endif %}
+{% endblock %}
