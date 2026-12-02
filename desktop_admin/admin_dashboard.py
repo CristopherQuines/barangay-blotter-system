@@ -94,7 +94,11 @@ class BarangayAdminApp:
                         background=PRIMARY_MAROON,
                         foreground="#FAF9F6",
                         font=("Helvetica", 10, "bold"),
+                        relief="flat",
                         padding=7)
+        style.map("Treeview.Heading",
+                  background=[("active", PRIMARY_MAROON_DARK), ("pressed", "#3E0E19")],
+                  foreground=[("active", "#FAF9F6"), ("pressed", "#FAF9F6")])
         style.map("Treeview",
                   background=[("selected", "#F3E5E8")],
                   foreground=[("selected", PRIMARY_MAROON)])
