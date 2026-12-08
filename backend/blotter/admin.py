@@ -1,5 +1,13 @@
 from django.contrib import admin
-from .models import IncidentReport
+from .models import IncidentReport, ResidentProfile
+
+
+@admin.register(ResidentProfile)
+class ResidentProfileAdmin(admin.ModelAdmin):
+    list_display = ('user', 'is_verified', 'valid_id')
+    list_filter = ('is_verified',)
+    search_fields = ('user__username', 'user__first_name', 'user__last_name')
+
 
 @admin.register(IncidentReport)
 class IncidentReportAdmin(admin.ModelAdmin):

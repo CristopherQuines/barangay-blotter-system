@@ -14,4 +14,7 @@ urlpatterns = [
     path('api/login/', views.api_admin_login, name='api_admin_login'),
     path('api/reports/', views.api_get_reports, name='api_get_reports'),
     path('api/reports/<int:report_id>/update/', views.api_update_report, name='api_update_report'),
+    path('api/residents/', views.api_get_residents, name='api_get_residents'),
+    path('api/residents/<int:user_id>/verify/', views.api_verify_resident, name='api_verify_resident'),
+    path('api/residents/<int:user_id>/reject/', views.api_reject_resident, name='api_reject_resident'),
 ]

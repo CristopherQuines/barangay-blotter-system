@@ -4,9 +4,9 @@
     <div class="col-md-6">
         <div class="card p-4">
             <h4 class="text-center fw-bold text-primary mb-1">Resident Registration</h4>
-            <p class="text-center text-muted small mb-4">Create an account to file and track barangay reports</p>
+            <p class="text-center text-muted small mb-4">Create an account and upload a Valid ID to file barangay reports</p>
 
-            <form method="post">
+            <form method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 {% for field in form %}
                     <div class="mb-3">

@@ -1,12 +1,34 @@
 {% extends 'blotter/base.html' %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
     <div>
-        <h3 class="fw-bold mb-0">My Incident Reports</h3>
+        <div class="d-flex align-items-center gap-2">
+            <h3 class="fw-bold mb-0">My Incident Reports</h3>
+            {% if profile.is_verified %}
+                <span class="badge bg-success">Verified Resident</span>
+            {% elif "Cancelled" in profile.verification_remarks %}
+                <span class="badge bg-danger">ID Verification Cancelled</span>
+            {% else %}
+                <span class="badge bg-warning text-dark">Pending ID Verification</span>
+            {% endif %}
+        </div>
         <p class="text-muted small mb-0">Track the real-time status and official remarks of your submitted cases</p>
     </div>
     <a href="{% url 'create_report' %}" class="btn btn-primary fw-semibold">+ File New Report</a>
 </div>
+
+{% if not profile.is_verified and "Cancelled" in profile.verification_remarks %}
+<div class="alert alert-danger d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <div>
+        <strong>Action Required:</strong> {{ profile.verification_remarks }}
+    </div>
+    <form method="post" enctype="multipart/form-data" class="d-flex gap-2 align-items-center">
+        {% csrf_token %}
+        <input type="file" name="new_valid_id" accept="image/*" class="form-control form-control-sm" required>
+        <button type="submit" class="btn btn-sm btn-danger text-nowrap fw-semibold">Upload ID</button>
+    </form>
+</div>
+{% endif %}
 
 {% if reports %}
     <div class="row g-3">
@@ -26,8 +48,16 @@
                     {% endif %}
                 </div>
                 <h5 class="fw-bold mb-1">#{{ report.id }} — {{ report.title }}</h5>
-                <p class="text-muted small mb-2">📍 <strong>Location:</strong> {{ report.location }} | 🕒 {{ report.created_at|date:"M d, Y h:i A" }}</p>
-                <p class="small mb-3">{{ report.description }}</p>
+                <p class="text-muted small mb-2"><strong>Location:</strong> {{ report.location }} | {{ report.created_at|date:"M d, Y h:i A" }}</p>
+                <p class="small mb-2">{{ report.description }}</p>
+
+                {% if report.evidence_photo %}
+                    <div class="mb-3">
+                        <a href="{{ report.evidence_photo.url }}" target="_blank" class="btn btn-sm btn-outline-secondary">
+                            View Attached Photo Evidence
+                        </a>
+                    </div>
+                {% endif %}
                 
                 <div class="mt-auto p-2 bg-light rounded" style="border-left: 4px solid #6B1D2F;">
                     <div class="small fw-bold text-primary">Barangay Desk Remarks:</div>

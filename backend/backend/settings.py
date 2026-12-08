@@ -77,8 +77,6 @@ USE_I18N = True
 
 USE_TZ = True
 
-STATIC_URL = 'static/'
-
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
@@ -95,3 +93,7 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'backend' / 'static',
 ]
+
+# Media Storage (Uploaded Evidence Photos & Resident Valid IDs)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

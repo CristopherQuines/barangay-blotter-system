@@ -6,7 +6,7 @@
             <h4 class="fw-bold text-primary mb-1">File an Incident / Blotter Report</h4>
             <p class="text-muted small mb-4">Your report is kept confidential and routed directly to the Barangay Desk.</p>
 
-            <form method="post">
+            <form method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 {% for field in form %}
                     <div class="mb-3">
