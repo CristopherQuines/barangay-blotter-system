@@ -37,7 +37,7 @@ def register_view(request):
 def dashboard_view(request):
     profile, _ = ResidentProfile.objects.get_or_create(user=request.user)
 
-    # Allow resident to re-upload Barangay ID if cancelled/missing
+    # Allow resident to upload or re-upload Barangay ID if missing or cancelled
     if request.method == 'POST' and request.FILES.get('new_valid_id'):
         profile.valid_id = request.FILES.get('new_valid_id')
         profile.is_verified = False
@@ -55,6 +55,14 @@ def dashboard_view(request):
 
 @login_required
 def create_report_view(request):
+    profile, _ = ResidentProfile.objects.get_or_create(user=request.user)
+    if not profile.is_verified or not profile.valid_id:
+        messages.error(
+            request,
+            "You cannot file an incident report yet. Please upload your Valid ID and wait for Barangay Desk verification."
+        )
+        return redirect('dashboard')
+
     if request.method == 'POST':
         form = IncidentReportForm(request.POST, request.FILES)
         if form.is_valid():
